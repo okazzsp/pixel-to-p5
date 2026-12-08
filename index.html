@@ -110,40 +110,52 @@
                     <!-- 左側：縦並びツールバー -->
                     <div class="flex sm:flex-col items-center justify-between sm:justify-start gap-1.5 bg-slate-100 p-1.5 rounded-xl border border-slate-200 shrink-0">
                         <div class="flex sm:flex-col items-center gap-1.5">
-                            <button data-tool="pen" class="tool-btn active relative w-11 h-11 flex flex-col items-center justify-center rounded-lg text-[10px] font-semibold transition bg-indigo-600 text-white shadow-sm cursor-pointer" title="ペン (ショートカット: P)">
-                                <i data-lucide="pencil" class="w-4 h-4"></i>
-                                <span class="mt-0.5 leading-none">ペン</span>
-                                <span class="absolute top-0.5 right-1 text-[9px] font-mono opacity-75">P</span>
+                            <button data-tool="pen" aria-label="ペン (P)" class="tool-btn group active relative w-11 h-11 flex items-center justify-center rounded-lg transition bg-indigo-600 text-white shadow-sm cursor-pointer">
+                                <i data-lucide="pencil" class="w-5 h-5"></i>
+                                <span class="absolute bottom-0.5 right-1 text-[9px] font-mono font-bold leading-none opacity-80">P</span>
+                                <span class="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-150 absolute bottom-full mb-1.5 left-1/2 -translate-x-1/2 sm:bottom-auto sm:mb-0 sm:left-full sm:ml-2.5 sm:top-1/2 sm:-translate-y-1/2 sm:translate-x-0 bg-slate-900 text-white text-[11px] font-medium px-2.5 py-1 rounded-md shadow-md whitespace-nowrap z-30">
+                                    ペン <span class="text-slate-400 font-mono ml-0.5">(P)</span>
+                                </span>
                             </button>
-                            <button data-tool="bucket" class="tool-btn relative w-11 h-11 flex flex-col items-center justify-center rounded-lg text-[10px] font-semibold transition text-slate-600 hover:bg-white cursor-pointer" title="塗りつぶし (ショートカット: B)">
-                                <i data-lucide="paint-bucket" class="w-4 h-4"></i>
-                                <span class="mt-0.5 leading-none">塗潰</span>
-                                <span class="absolute top-0.5 right-1 text-[9px] font-mono opacity-60">B</span>
+                            <button data-tool="eraser" aria-label="消しゴム (E)" class="tool-btn group relative w-11 h-11 flex items-center justify-center rounded-lg transition text-slate-600 hover:bg-white cursor-pointer">
+                                <i data-lucide="eraser" class="w-5 h-5"></i>
+                                <span class="absolute bottom-0.5 right-1 text-[9px] font-mono font-bold leading-none opacity-65">E</span>
+                                <span class="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-150 absolute bottom-full mb-1.5 left-1/2 -translate-x-1/2 sm:bottom-auto sm:mb-0 sm:left-full sm:ml-2.5 sm:top-1/2 sm:-translate-y-1/2 sm:translate-x-0 bg-slate-900 text-white text-[11px] font-medium px-2.5 py-1 rounded-md shadow-md whitespace-nowrap z-30">
+                                    消しゴム <span class="text-slate-400 font-mono ml-0.5">(E)</span>
+                                </span>
                             </button>
-                            <button data-tool="eyedropper" class="tool-btn relative w-11 h-11 flex flex-col items-center justify-center rounded-lg text-[10px] font-semibold transition text-slate-600 hover:bg-white cursor-pointer" title="スポイト (ショートカット: I)">
-                                <i data-lucide="pipette" class="w-4 h-4"></i>
-                                <span class="mt-0.5 leading-none">抽出</span>
-                                <span class="absolute top-0.5 right-1 text-[9px] font-mono opacity-60">I</span>
+                            <button data-tool="bucket" aria-label="塗りつぶし (B)" class="tool-btn group relative w-11 h-11 flex items-center justify-center rounded-lg transition text-slate-600 hover:bg-white cursor-pointer">
+                                <i data-lucide="paint-bucket" class="w-5 h-5"></i>
+                                <span class="absolute bottom-0.5 right-1 text-[9px] font-mono font-bold leading-none opacity-65">B</span>
+                                <span class="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-150 absolute bottom-full mb-1.5 left-1/2 -translate-x-1/2 sm:bottom-auto sm:mb-0 sm:left-full sm:ml-2.5 sm:top-1/2 sm:-translate-y-1/2 sm:translate-x-0 bg-slate-900 text-white text-[11px] font-medium px-2.5 py-1 rounded-md shadow-md whitespace-nowrap z-30">
+                                    塗りつぶし <span class="text-slate-400 font-mono ml-0.5">(B)</span>
+                                </span>
                             </button>
-                            <button data-tool="eraser" class="tool-btn relative w-11 h-11 flex flex-col items-center justify-center rounded-lg text-[10px] font-semibold transition text-slate-600 hover:bg-white cursor-pointer" title="消しゴム (ショートカット: E)">
-                                <i data-lucide="eraser" class="w-4 h-4"></i>
-                                <span class="mt-0.5 leading-none">消去</span>
-                                <span class="absolute top-0.5 right-1 text-[9px] font-mono opacity-60">E</span>
+                            <button data-tool="eyedropper" aria-label="スポイト (I)" class="tool-btn group relative w-11 h-11 flex items-center justify-center rounded-lg transition text-slate-600 hover:bg-white cursor-pointer">
+                                <i data-lucide="pipette" class="w-5 h-5"></i>
+                                <span class="absolute bottom-0.5 right-1 text-[9px] font-mono font-bold leading-none opacity-65">I</span>
+                                <span class="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-150 absolute bottom-full mb-1.5 left-1/2 -translate-x-1/2 sm:bottom-auto sm:mb-0 sm:left-full sm:ml-2.5 sm:top-1/2 sm:-translate-y-1/2 sm:translate-x-0 bg-slate-900 text-white text-[11px] font-medium px-2.5 py-1 rounded-md shadow-md whitespace-nowrap z-30">
+                                    スポイト（色抽出） <span class="text-slate-400 font-mono ml-0.5">(I)</span>
+                                </span>
                             </button>
-                            <button data-tool="select" class="tool-btn relative w-11 h-11 flex flex-col items-center justify-center rounded-lg text-[10px] font-semibold transition text-slate-600 hover:bg-white cursor-pointer" title="選択・移動 (ショートカット: S または M)">
-                                <i data-lucide="box-select" class="w-4 h-4"></i>
-                                <span class="mt-0.5 leading-none">選択</span>
-                                <span class="absolute top-0.5 right-1 text-[9px] font-mono opacity-60">S</span>
+                            <button data-tool="select" aria-label="選択・移動 (S / M)" class="tool-btn group relative w-11 h-11 flex items-center justify-center rounded-lg transition text-slate-600 hover:bg-white cursor-pointer">
+                                <i data-lucide="box-select" class="w-5 h-5"></i>
+                                <span class="absolute bottom-0.5 right-1 text-[9px] font-mono font-bold leading-none opacity-65">S</span>
+                                <span class="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-150 absolute bottom-full mb-1.5 left-1/2 -translate-x-1/2 sm:bottom-auto sm:mb-0 sm:left-full sm:ml-2.5 sm:top-1/2 sm:-translate-y-1/2 sm:translate-x-0 bg-slate-900 text-white text-[11px] font-medium px-2.5 py-1 rounded-md shadow-md whitespace-nowrap z-30">
+                                    選択・移動 <span class="text-slate-400 font-mono ml-0.5">(S / M)</span>
+                                </span>
                             </button>
                         </div>
 
                         <div class="w-px h-7 sm:w-7 sm:h-px bg-slate-200 my-0.5"></div>
 
                         <!-- グリッド線トグルボタン -->
-                        <button id="gridToggleBtn" type="button" class="relative w-11 h-11 flex flex-col items-center justify-center rounded-lg text-[10px] font-semibold transition bg-white text-indigo-600 border border-indigo-200 shadow-2xs cursor-pointer" title="グリッド線表示切替 (ショートカット: G)">
-                            <i data-lucide="grid-3x3" class="w-4 h-4"></i>
-                            <span class="mt-0.5 leading-none">枠線</span>
-                            <span class="absolute top-0.5 right-1 text-[9px] font-mono opacity-60">G</span>
+                        <button id="gridToggleBtn" type="button" aria-label="グリッド線の表示切替 (G)" class="group relative w-11 h-11 flex items-center justify-center rounded-lg transition bg-white text-indigo-600 border border-indigo-200 shadow-2xs cursor-pointer">
+                            <i data-lucide="grid-3x3" class="w-5 h-5"></i>
+                            <span class="absolute bottom-0.5 right-1 text-[9px] font-mono font-bold leading-none opacity-65">G</span>
+                            <span class="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-150 absolute bottom-full mb-1.5 left-1/2 -translate-x-1/2 sm:bottom-auto sm:mb-0 sm:left-full sm:ml-2.5 sm:top-1/2 sm:-translate-y-1/2 sm:translate-x-0 bg-slate-900 text-white text-[11px] font-medium px-2.5 py-1 rounded-md shadow-md whitespace-nowrap z-30">
+                                グリッド線の表示切替 <span class="text-slate-400 font-mono ml-0.5">(G)</span>
+                            </span>
                         </button>
                     </div>
 
