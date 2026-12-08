@@ -96,70 +96,76 @@
     </header>
 
     <!-- メインコンテンツ -->
-    <main class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    <main class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 flex flex-col gap-6">
         
-        <!-- 左側：ツール＆キャンバスエリア (7カラム) -->
-        <div class="lg:col-span-7 flex flex-col gap-4">
+        <!-- 上段：作業エリア（左：ツールバー＆キャンバス、右：色＆レイヤー） -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
             
-            <!-- ツールバー＆カラーパレット -->
-            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col gap-4">
-                <div class="flex flex-wrap items-center justify-between gap-3">
-                    <!-- 描画ツール選択 -->
-                    <div class="flex flex-wrap items-center gap-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200">
-                        <button data-tool="pen" class="tool-btn active flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold transition bg-indigo-600 text-white shadow-sm">
-                            <i data-lucide="pencil" class="w-4 h-4"></i> ペン
-                        </button>
-                        <button data-tool="bucket" class="tool-btn flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold transition text-slate-600 hover:bg-white">
-                            <i data-lucide="paint-bucket" class="w-4 h-4"></i> 塗りつぶし
-                        </button>
-                        <button data-tool="eyedropper" class="tool-btn flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold transition text-slate-600 hover:bg-white">
-                            <i data-lucide="pipette" class="w-4 h-4"></i> スポイト
-                        </button>
-                        <button data-tool="eraser" class="tool-btn flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold transition text-slate-600 hover:bg-white">
-                            <i data-lucide="eraser" class="w-4 h-4"></i> 消しゴム(0)
-                        </button>
-                        <button data-tool="select" class="tool-btn flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold transition text-slate-600 hover:bg-white">
-                            <i data-lucide="box-select" class="w-4 h-4"></i> 選択
-                        </button>
-                    </div>
-
-                    <!-- 補助表示オプション -->
-                    <div class="flex items-center gap-3">
-                        <label class="flex items-center gap-1.5 text-xs font-medium text-slate-600 cursor-pointer">
-                            <input type="checkbox" id="gridToggle" checked class="rounded text-indigo-600 focus:ring-indigo-500 w-4 h-4">
-                            グリッド線
-                        </label>
-                    </div>
-                </div>
-
-                <!-- 参考画像（下絵トレース）コントロールバー -->
-                <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-50 border border-slate-200/80 rounded-xl px-3 py-2">
-                    <div class="flex items-center gap-2">
-                        <label class="px-2.5 py-1.5 bg-white hover:bg-indigo-50 text-slate-700 text-xs font-semibold rounded-lg border border-slate-200 transition flex items-center gap-1.5 cursor-pointer shadow-2xs" title="画像ファイルを選択、または画面に画像をペースト(Ctrl+V)">
-                            <i data-lucide="image-plus" class="w-3.5 h-3.5 text-indigo-600"></i>
-                            <span>下絵を読み込む</span>
-                            <input type="file" id="refImageInput" accept="image/*" class="hidden">
-                        </label>
-                        <span id="refImageHint" class="text-[11px] text-slate-400 hidden sm:inline">Ctrl+Vで画像貼付も可</span>
-                    </div>
-
-                    <!-- 画像読み込み後に表示される透明度スライダー＆削除ボタン -->
-                    <div id="refImageControls" class="hidden items-center gap-2.5">
-                        <div class="flex items-center gap-1.5">
-                            <i data-lucide="sun-dim" class="w-3.5 h-3.5 text-slate-500"></i>
-                            <span class="text-[11px] font-medium text-slate-600">透明度:</span>
-                            <input type="range" id="refOpacitySlider" min="0" max="100" value="35" class="w-20 sm:w-24 accent-indigo-600 cursor-pointer">
-                            <span id="refOpacityValue" class="text-[11px] font-mono text-slate-600 w-8 text-right">35%</span>
+            <!-- 左側：縦型ツールバー ＋ キャンバスエリア (7カラム) -->
+            <div class="lg:col-span-7 flex flex-col gap-4">
+                
+                <!-- 縦型ツールバー ＋ キャンバスコンテナ -->
+                <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row gap-4 items-stretch">
+                    
+                    <!-- 左側：縦並びツールバー -->
+                    <div class="flex sm:flex-col items-center justify-between sm:justify-start gap-1.5 bg-slate-100 p-1.5 rounded-xl border border-slate-200 shrink-0">
+                        <div class="flex sm:flex-col items-center gap-1.5">
+                            <button data-tool="pen" class="tool-btn active relative w-11 h-11 flex flex-col items-center justify-center rounded-lg text-[10px] font-semibold transition bg-indigo-600 text-white shadow-sm cursor-pointer" title="ペン (ショートカット: P)">
+                                <i data-lucide="pencil" class="w-4 h-4"></i>
+                                <span class="mt-0.5 leading-none">ペン</span>
+                                <span class="absolute top-0.5 right-1 text-[9px] font-mono opacity-75">P</span>
+                            </button>
+                            <button data-tool="bucket" class="tool-btn relative w-11 h-11 flex flex-col items-center justify-center rounded-lg text-[10px] font-semibold transition text-slate-600 hover:bg-white cursor-pointer" title="塗りつぶし (ショートカット: B)">
+                                <i data-lucide="paint-bucket" class="w-4 h-4"></i>
+                                <span class="mt-0.5 leading-none">塗潰</span>
+                                <span class="absolute top-0.5 right-1 text-[9px] font-mono opacity-60">B</span>
+                            </button>
+                            <button data-tool="eyedropper" class="tool-btn relative w-11 h-11 flex flex-col items-center justify-center rounded-lg text-[10px] font-semibold transition text-slate-600 hover:bg-white cursor-pointer" title="スポイト (ショートカット: I)">
+                                <i data-lucide="pipette" class="w-4 h-4"></i>
+                                <span class="mt-0.5 leading-none">抽出</span>
+                                <span class="absolute top-0.5 right-1 text-[9px] font-mono opacity-60">I</span>
+                            </button>
+                            <button data-tool="eraser" class="tool-btn relative w-11 h-11 flex flex-col items-center justify-center rounded-lg text-[10px] font-semibold transition text-slate-600 hover:bg-white cursor-pointer" title="消しゴム (ショートカット: E)">
+                                <i data-lucide="eraser" class="w-4 h-4"></i>
+                                <span class="mt-0.5 leading-none">消去</span>
+                                <span class="absolute top-0.5 right-1 text-[9px] font-mono opacity-60">E</span>
+                            </button>
+                            <button data-tool="select" class="tool-btn relative w-11 h-11 flex flex-col items-center justify-center rounded-lg text-[10px] font-semibold transition text-slate-600 hover:bg-white cursor-pointer" title="選択・移動 (ショートカット: S または M)">
+                                <i data-lucide="box-select" class="w-4 h-4"></i>
+                                <span class="mt-0.5 leading-none">選択</span>
+                                <span class="absolute top-0.5 right-1 text-[9px] font-mono opacity-60">S</span>
+                            </button>
                         </div>
-                        <button id="removeRefImageBtn" type="button" class="px-2 py-1 text-rose-600 bg-white hover:bg-rose-50 border border-rose-200 rounded-lg text-[11px] font-semibold transition flex items-center gap-1 cursor-pointer shadow-2xs" title="下絵を削除">
-                            <i data-lucide="image-off" class="w-3.5 h-3.5"></i>
-                            <span>下絵を消す</span>
+
+                        <div class="w-px h-7 sm:w-7 sm:h-px bg-slate-200 my-0.5"></div>
+
+                        <!-- グリッド線トグルボタン -->
+                        <button id="gridToggleBtn" type="button" class="relative w-11 h-11 flex flex-col items-center justify-center rounded-lg text-[10px] font-semibold transition bg-white text-indigo-600 border border-indigo-200 shadow-2xs cursor-pointer" title="グリッド線表示切替 (ショートカット: G)">
+                            <i data-lucide="grid-3x3" class="w-4 h-4"></i>
+                            <span class="mt-0.5 leading-none">枠線</span>
+                            <span class="absolute top-0.5 right-1 text-[9px] font-mono opacity-60">G</span>
                         </button>
+                    </div>
+
+                    <!-- 右側：キャンバス本体エリア -->
+                    <div class="flex-1 flex flex-col items-center justify-center min-w-0">
+                        <div class="w-full flex justify-between items-center mb-2 px-1">
+                            <span id="coordDisplay" class="text-xs font-mono text-slate-400">X: -, Y: -</span>
+                            <span id="activeLayerBadge" class="text-[11px] font-medium text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-md">レイヤー 1</span>
+                        </div>
+                        
+                        <!-- アスペクト比可変のレスポンシブキャンバス枠 -->
+                        <div id="canvasOuter" class="w-full flex items-center justify-center">
+                            <div id="canvasWrapper" class="checkerboard rounded-xl overflow-hidden border-2 border-slate-300 shadow-inner touch-none relative" style="width: 420px; height: 420px;">
+                                <img id="refImageOverlay" src="" alt="" class="hidden absolute inset-0 w-full h-full object-contain pointer-events-none select-none" style="opacity: 0.35; image-rendering: pixelated;">
+                                <canvas id="pixelCanvas" class="w-full h-full block cursor-crosshair relative z-10"></canvas>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
                 <!-- 選択ツール専用アクションバー -->
-                <div id="selectionActionBar" class="hidden flex-wrap items-center justify-between gap-2 bg-indigo-50/80 border border-indigo-200/80 rounded-xl px-3 py-2">
+                <div id="selectionActionBar" class="hidden flex-wrap items-center justify-between gap-2 bg-indigo-50/90 border border-indigo-200 rounded-2xl px-4 py-3 shadow-xs">
                     <div class="flex flex-wrap items-center gap-1.5">
                         <button id="selectAllBtn" type="button" class="px-2.5 py-1.5 bg-white hover:bg-indigo-100 text-slate-700 text-xs font-semibold rounded-lg border border-slate-200 transition flex items-center gap-1 cursor-pointer" title="全体を選択 (Ctrl+A)">
                             <i data-lucide="maximize" class="w-3.5 h-3.5 text-indigo-600"></i> 全体選択
@@ -178,121 +184,169 @@
                         <button id="commitSelBtn" type="button" class="px-2.5 py-1.5 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold rounded-lg transition flex items-center gap-1 disabled:opacity-40 cursor-pointer" title="移動を確定 (Enter)" disabled>
                             <i data-lucide="check" class="w-3.5 h-3.5"></i> 確定
                         </button>
-                        <button id="cancelSelBtn" type="button" class="px-2 py-1.5 bg-white hover:bg-slate-100 text-slate-600 text-xs font-semibold rounded-lg border border-slate-200 transition disabled:opacity-40 cursor-pointer" title="選択解除 (Esc)" disabled>
+                        <button id="cancelSelBtn" type="button" class="px-2.5 py-1.5 bg-white hover:bg-slate-100 text-slate-600 text-xs font-semibold rounded-lg border border-slate-200 transition disabled:opacity-40 cursor-pointer" title="選択解除 (Esc)" disabled>
                             解除
                         </button>
                     </div>
                 </div>
-
-                <!-- カラー選択エリア（色相環ピッカー ＆ HEX入力 ＆ パレット） -->
-                <div class="flex flex-col sm:flex-row items-center sm:items-start gap-4 pt-3 border-t border-slate-100">
-                    <!-- 色相環（カラーホイール）＋ 彩度・明度スクエア -->
-                    <div class="relative shrink-0 touch-none" style="width: 148px; height: 148px;">
-                        <canvas id="colorWheelCanvas" width="148" height="148" class="w-full h-full block cursor-crosshair rounded-full shadow-inner"></canvas>
-                    </div>
-
-                    <!-- 右側：現在の色・HEX入力・クイックパレット・最近使った色 -->
-                    <div class="flex-1 w-full flex flex-col gap-3">
-                        <div class="flex flex-wrap items-center gap-2.5">
-                            <!-- プレビュー＆OS標準カラーピッカー兼任 -->
-                            <label class="relative w-9 h-9 rounded-xl overflow-hidden border-2 border-slate-300 shadow-xs cursor-pointer shrink-0" title="クリックでシステムピッカーを開く">
-                                <input type="color" id="colorPicker" value="#ff4757" class="absolute -top-2 -left-2 w-14 h-14 cursor-pointer">
-                            </label>
-
-                            <!-- 直接書き込み可能なHEX入力欄 -->
-                            <div class="flex items-center bg-slate-100 border border-slate-200 rounded-lg px-2 py-1 focus-within:ring-2 focus-within:ring-indigo-500 focus-within:bg-white transition">
-                                <span class="text-xs font-mono text-slate-400 select-none">#</span>
-                                <input type="text" id="hexInput" value="ff4757" maxlength="6" spellcheck="false" class="w-16 bg-transparent text-xs font-mono font-semibold text-slate-800 focus:outline-none uppercase" placeholder="FF4757" title="HEXカラーコードを直接入力 (例: ff4757)">
-                            </div>
-
-                            <!-- 現在の色をパレットに追加ボタン -->
-                            <button id="addToPaletteBtn" type="button" class="text-xs font-medium text-indigo-600 hover:text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-2.5 py-1.5 rounded-lg transition flex items-center gap-1 cursor-pointer" title="現在の色をパレットに追加">
-                                <i data-lucide="plus" class="w-3.5 h-3.5"></i> パレットに追加
-                            </button>
-                        </div>
-
-                        <!-- クイックパレット -->
-                        <div>
-                            <div class="text-[11px] font-medium text-slate-400 mb-1.5">カラーパレット</div>
-                            <div id="paletteContainer" class="flex flex-wrap items-center gap-1.5">
-                                <!-- JSでパレットボタンを生成 -->
-                            </div>
-                        </div>
-                    </div>
-                </div>
             </div>
 
-            <!-- キャンバスコンテナ -->
-            <div class="bg-white p-4 sm:p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col items-center justify-center relative">
-                <div class="w-full flex justify-between items-center mb-2 px-1">
-                    <span id="coordDisplay" class="text-xs font-mono text-slate-400">X: -, Y: -</span>
-                    <span class="text-xs text-slate-400">ドラッグで連続描画</span>
-                </div>
+            <!-- 右側：カラー選択 ＆ レイヤー管理パネル (5カラム) -->
+            <div class="lg:col-span-5 flex flex-col gap-4">
                 
-                <!-- アスペクト比可変のレスポンシブキャンバス枠 -->
-                <div id="canvasOuter" class="w-full flex items-center justify-center">
-                    <div id="canvasWrapper" class="checkerboard rounded-xl overflow-hidden border-2 border-slate-300 shadow-inner touch-none relative" style="width: 420px; height: 420px;">
-                        <img id="refImageOverlay" src="" alt="" class="hidden absolute inset-0 w-full h-full object-contain pointer-events-none select-none" style="opacity: 0.35; image-rendering: pixelated;">
-                        <canvas id="pixelCanvas" class="w-full h-full block cursor-crosshair relative z-10"></canvas>
+                <!-- カラー選択パネル（色相環ピッカー ＆ HEX入力 ＆ パレット） -->
+                <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col gap-3">
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="palette" class="w-4 h-4 text-indigo-600"></i>
+                        <h2 class="text-sm font-bold text-slate-800">カラー</h2>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row items-center sm:items-start gap-4">
+                        <!-- 色相環（カラーホイール）＋ 彩度・明度スクエア -->
+                        <div class="relative shrink-0 touch-none" style="width: 148px; height: 148px;">
+                            <canvas id="colorWheelCanvas" width="148" height="148" class="w-full h-full block cursor-crosshair rounded-full shadow-inner"></canvas>
+                        </div>
+
+                        <!-- 右側：現在の色・HEX入力・クイックパレット -->
+                        <div class="flex-1 w-full flex flex-col gap-3">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <label class="relative w-9 h-9 rounded-xl overflow-hidden border-2 border-slate-300 shadow-xs cursor-pointer shrink-0" title="クリックでシステムピッカーを開く">
+                                    <input type="color" id="colorPicker" value="#ff4757" class="absolute -top-2 -left-2 w-14 h-14 cursor-pointer">
+                                </label>
+
+                                <div class="flex items-center bg-slate-100 border border-slate-200 rounded-lg px-2 py-1 focus-within:ring-2 focus-within:ring-indigo-500 focus-within:bg-white transition">
+                                    <span class="text-xs font-mono text-slate-400 select-none">#</span>
+                                    <input type="text" id="hexInput" value="ff4757" maxlength="6" spellcheck="false" class="w-16 bg-transparent text-xs font-mono font-semibold text-slate-800 focus:outline-none uppercase" placeholder="FF4757" title="HEXカラーコードを直接入力 (例: ff4757)">
+                                </div>
+
+                                <button id="addToPaletteBtn" type="button" class="text-xs font-medium text-indigo-600 hover:text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-2.5 py-1.5 rounded-lg transition flex items-center gap-1 cursor-pointer" title="現在の色をパレットに追加">
+                                    <i data-lucide="plus" class="w-3.5 h-3.5"></i> 追加
+                                </button>
+                            </div>
+
+                            <div>
+                                <div class="text-[11px] font-medium text-slate-400 mb-1.5">カラーパレット</div>
+                                <div id="paletteContainer" class="flex flex-wrap items-center gap-1.5">
+                                    <!-- JSでパレットボタンを生成 -->
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
+
+                <!-- レイヤー管理パネル -->
+                <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col gap-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="layers" class="w-4 h-4 text-indigo-600"></i>
+                            <h2 class="text-sm font-bold text-slate-800">レイヤー</h2>
+                            <span id="layerCountBadge" class="text-[11px] font-mono bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full">1</span>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <button id="addLayerBtn" type="button" class="px-2.5 py-1.5 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold rounded-lg transition flex items-center gap-1 shadow-2xs cursor-pointer" title="新しいレイヤーを追加">
+                                <i data-lucide="plus" class="w-3.5 h-3.5"></i> 追加
+                            </button>
+                            <button id="duplicateLayerBtn" type="button" class="px-2 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-lg transition flex items-center gap-1 cursor-pointer" title="選択中のレイヤーを複製">
+                                <i data-lucide="copy-plus" class="w-3.5 h-3.5"></i> 複製
+                            </button>
+                            <button id="mergeDownBtn" type="button" class="px-2 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-lg transition flex items-center gap-1 disabled:opacity-40 cursor-pointer" title="下のレイヤーと結合">
+                                <i data-lucide="arrow-down-to-line" class="w-3.5 h-3.5"></i> 下と結合
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- レイヤー一覧（上が前面・下が背面） -->
+                    <div id="layerList" class="flex flex-col gap-1.5 max-h-72 overflow-y-auto pr-1">
+                        <!-- JSでレイヤー項目を描画 -->
+                    </div>
+
+                    <!-- 下絵（参考画像）統合コントロール（最背面として表示） -->
+                    <div class="pt-2.5 border-t border-slate-200 flex flex-col gap-2">
+                        <div class="flex items-center justify-between gap-2 bg-slate-50 border border-dashed border-slate-300 rounded-xl px-2.5 py-2">
+                            <div class="flex items-center gap-2 min-w-0">
+                                <i data-lucide="image" class="w-4 h-4 text-slate-400 shrink-0"></i>
+                                <span id="refLayerLabel" class="text-xs font-medium text-slate-600 truncate">下絵（参考画像）</span>
+                            </div>
+                            <div class="flex items-center gap-1.5 shrink-0">
+                                <label class="px-2 py-1 bg-white hover:bg-indigo-50 text-slate-700 text-[11px] font-semibold rounded-lg border border-slate-200 transition flex items-center gap-1 cursor-pointer shadow-2xs" title="画像ファイルを選択、または画面に画像をペースト(Ctrl+V)">
+                                    <i data-lucide="image-plus" class="w-3.5 h-3.5 text-indigo-600"></i>
+                                    <span id="refUploadBtnText">読込</span>
+                                    <input type="file" id="refImageInput" accept="image/*" class="hidden">
+                                </label>
+                                <button id="removeRefImageBtn" type="button" class="hidden p-1 text-rose-600 bg-white hover:bg-rose-50 border border-rose-200 rounded-lg transition items-center justify-center cursor-pointer shadow-2xs" title="下絵を削除">
+                                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- 下絵読み込み後に表示される透明度スライダー -->
+                        <div id="refImageControls" class="hidden items-center justify-between gap-2 px-2.5 py-1.5 bg-slate-50/80 rounded-lg border border-slate-200/80">
+                            <div class="flex items-center gap-1.5">
+                                <i data-lucide="sun-dim" class="w-3.5 h-3.5 text-slate-500"></i>
+                                <span class="text-[11px] font-medium text-slate-600">下絵透明度</span>
+                            </div>
+                            <div class="flex items-center gap-2 flex-1 max-w-[160px]">
+                                <input type="range" id="refOpacitySlider" min="0" max="100" value="35" class="w-full accent-indigo-600 cursor-pointer h-1.5">
+                                <span id="refOpacityValue" class="text-[11px] font-mono text-slate-600 w-8 text-right">35%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
             </div>
         </div>
 
-        <!-- 右側：p5.js 配列出力＆サンプルコードエリア (5カラム) -->
-        <div class="lg:col-span-5 flex flex-col gap-4">
-            
-            <!-- 出力オプション＆コードボックス -->
-            <div class="bg-slate-900 text-slate-100 rounded-2xl border border-slate-800 shadow-lg overflow-hidden flex flex-col">
-                <div class="px-4 py-3 bg-slate-800/80 border-b border-slate-700 flex flex-wrap items-center justify-between gap-2">
-                    <div class="flex items-center gap-2">
-                        <i data-lucide="code-2" class="w-4 h-4 text-indigo-400"></i>
-                        <h2 class="text-sm font-semibold text-white">p5.js 用配列データ</h2>
-                    </div>
-
-                    <button id="copyArrayBtn" class="bg-indigo-600 hover:bg-indigo-500 active:bg-indigo-700 text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition flex items-center gap-1.5 shadow-sm">
-                        <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-                        <span>配列をコピー</span>
-                    </button>
+        <!-- 中段：p5.js 用配列データエリア -->
+        <section class="bg-slate-900 text-slate-100 rounded-2xl border border-slate-800 shadow-lg overflow-hidden flex flex-col">
+            <div class="px-4 py-3 bg-slate-800/80 border-b border-slate-700 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="code-2" class="w-4 h-4 text-indigo-400"></i>
+                    <h2 class="text-sm font-semibold text-white">p5.js 用配列データ</h2>
                 </div>
 
-                <!-- フォーマット設定 -->
-                <div class="px-4 py-2.5 bg-slate-800/40 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs">
-                    <div class="flex items-center gap-3">
-                        <label class="flex items-center gap-1.5 text-slate-300 cursor-pointer">
-                            <input type="radio" name="formatMode" value="multiline" checked class="text-indigo-500 focus:ring-indigo-500 bg-slate-700 border-slate-600">
-                            行ごとに改行（見やすい）
-                        </label>
-                        <label class="flex items-center gap-1.5 text-slate-300 cursor-pointer">
-                            <input type="radio" name="formatMode" value="compact" class="text-indigo-500 focus:ring-indigo-500 bg-slate-700 border-slate-600">
-                            1行圧縮
-                        </label>
-                    </div>
-                    <label class="flex items-center gap-1.5 text-slate-300 cursor-pointer" title="空白セルを 0 にするか '#ffffff' にするか選択します">
-                        <input type="checkbox" id="emptyAsZero" checked class="rounded text-indigo-500 focus:ring-indigo-500 bg-slate-700 border-slate-600">
-                        空白を 0 で出力
-                    </label>
-                </div>
-
-                <!-- 生成された配列テキストエリア -->
-                <div class="p-4 relative">
-                    <textarea id="outputArray" readonly rows="11" class="w-full bg-slate-950 text-emerald-400 text-xs p-3.5 rounded-xl border border-slate-800 focus:outline-none focus:border-indigo-500 resize-y leading-relaxed"></textarea>
-                </div>
+                <button id="copyArrayBtn" class="bg-indigo-600 hover:bg-indigo-500 active:bg-indigo-700 text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition flex items-center gap-1.5 shadow-sm cursor-pointer">
+                    <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                    <span>配列をコピー</span>
+                </button>
             </div>
 
-            <!-- p5.js での描画サンプルコード -->
-            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-                <div class="px-4 py-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
-                    <span class="text-xs font-bold text-slate-700 flex items-center gap-1.5">
-                        <i data-lucide="sparkles" class="w-4 h-4 text-amber-500"></i>
-                        p5.js での使い方サンプル
-                    </span>
-                    <button id="copySnippetBtn" class="text-xs font-medium text-indigo-600 hover:text-indigo-800 flex items-center gap-1">
-                        <i data-lucide="copy" class="w-3.5 h-3.5"></i> コードをコピー
-                    </button>
+            <!-- フォーマット設定 -->
+            <div class="px-4 py-2.5 bg-slate-800/40 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div class="flex items-center gap-4">
+                    <label class="flex items-center gap-1.5 text-slate-300 cursor-pointer">
+                        <input type="radio" name="formatMode" value="multiline" checked class="text-indigo-500 focus:ring-indigo-500 bg-slate-700 border-slate-600">
+                        行ごとに改行（見やすい）
+                    </label>
+                    <label class="flex items-center gap-1.5 text-slate-300 cursor-pointer">
+                        <input type="radio" name="formatMode" value="compact" class="text-indigo-500 focus:ring-indigo-500 bg-slate-700 border-slate-600">
+                        1行圧縮
+                    </label>
                 </div>
-                <div class="p-4 bg-slate-50/50">
-                    <pre id="p5Snippet" class="text-[11px] leading-relaxed text-slate-700 bg-white p-3 rounded-xl border border-slate-200 overflow-x-auto"><code>let sprite = /* ここに上の配列を貼り付け */;
+                <label class="flex items-center gap-1.5 text-slate-300 cursor-pointer" title="空白セルを 0 にするか '#ffffff' にするか選択します">
+                    <input type="checkbox" id="emptyAsZero" checked class="rounded text-indigo-500 focus:ring-indigo-500 bg-slate-700 border-slate-600">
+                    空白を 0 で出力
+                </label>
+            </div>
+
+            <!-- 生成された配列テキストエリア -->
+            <div class="p-4 relative">
+                <textarea id="outputArray" readonly rows="10" class="w-full bg-slate-950 text-emerald-400 text-xs p-3.5 rounded-xl border border-slate-800 focus:outline-none focus:border-indigo-500 resize-y leading-relaxed"></textarea>
+            </div>
+        </section>
+
+        <!-- 下段：p5.js での描画サンプルコード -->
+        <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="px-4 py-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+                <span class="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+                    <i data-lucide="sparkles" class="w-4 h-4 text-amber-500"></i>
+                    p5.js での使い方サンプル
+                </span>
+                <button id="copySnippetBtn" class="text-xs font-medium text-indigo-600 hover:text-indigo-800 flex items-center gap-1 cursor-pointer">
+                    <i data-lucide="copy" class="w-3.5 h-3.5"></i> コードをコピー
+                </button>
+            </div>
+            <div class="p-4 bg-slate-50/50">
+                <pre id="p5Snippet" class="text-[11px] leading-relaxed text-slate-700 bg-white p-3.5 rounded-xl border border-slate-200 overflow-x-auto"><code>let sprite = /* ここに上の配列を貼り付け */;
 
 function setup() {
   createCanvas(400, 400);
@@ -313,10 +367,9 @@ function draw() {
     }
   }
 }</code></pre>
-                </div>
             </div>
+        </section>
 
-        </div>
     </main>
 
     <!-- カスタム確認モーダル（confirm()の代替） -->
@@ -347,12 +400,15 @@ function draw() {
             gridHeight: 16,
             lockAspectRatio: false,
             aspectRatio: 1, // width / height
-            grid: [], // 2次元配列: 0 または "#rrggbb"
+            layers: [], // [{ id, name, visible, grid: 2DArray }] (インデックス0が最背面、末尾が最前面)
+            activeLayerIndex: 0,
+            nextLayerNumber: 1,
             currentColor: '#ff4757',
             hsv: { h: 355, s: 0.72, v: 1.0 }, // 色相環用のHSV状態
             currentTool: 'pen', // 'pen' | 'bucket' | 'eyedropper' | 'eraser' | 'select'
             showGrid: true,
             isDrawing: false,
+            lastDrawCell: null, // 高速ドラッグ時の線補間用直前座標
             formatMode: 'multiline', // 'multiline' | 'compact'
             emptyAsZero: true,
             history: [], // Undo用履歴スタック
@@ -366,6 +422,16 @@ function draw() {
             refImageSrc: null,
             refOpacity: 0.35
         };
+
+        // アクティブレイヤーの2次元配列を取得するヘルパー
+        function getActiveGrid() {
+            return state.layers[state.activeLayerIndex].grid;
+        }
+
+        // 空のグリッドを生成
+        function createEmptyGrid(width, height) {
+            return Array.from({ length: height }, () => Array(width).fill(0));
+        }
 
         // おすすめカラーパレット
         const defaultPalette = [
@@ -388,13 +454,19 @@ function draw() {
         const paletteContainer = document.getElementById('paletteContainer');
         const outputArray = document.getElementById('outputArray');
         const coordDisplay = document.getElementById('coordDisplay');
+        const activeLayerBadge = document.getElementById('activeLayerBadge');
         const gridWidthInput = document.getElementById('gridWidthInput');
         const gridHeightInput = document.getElementById('gridHeightInput');
         const aspectLockBtn = document.getElementById('aspectLockBtn');
         const applySizeBtn = document.getElementById('applySizeBtn');
-        const gridToggle = document.getElementById('gridToggle');
+        const gridToggleBtn = document.getElementById('gridToggleBtn');
         const undoBtn = document.getElementById('undoBtn');
         const clearBtn = document.getElementById('clearBtn');
+        const layerList = document.getElementById('layerList');
+        const layerCountBadge = document.getElementById('layerCountBadge');
+        const addLayerBtn = document.getElementById('addLayerBtn');
+        const duplicateLayerBtn = document.getElementById('duplicateLayerBtn');
+        const mergeDownBtn = document.getElementById('mergeDownBtn');
         const selectionActionBar = document.getElementById('selectionActionBar');
         const selectAllBtn = document.getElementById('selectAllBtn');
         const copySelBtn = document.getElementById('copySelBtn');
@@ -403,7 +475,8 @@ function draw() {
         const commitSelBtn = document.getElementById('commitSelBtn');
         const cancelSelBtn = document.getElementById('cancelSelBtn');
         const refImageInput = document.getElementById('refImageInput');
-        const refImageHint = document.getElementById('refImageHint');
+        const refLayerLabel = document.getElementById('refLayerLabel');
+        const refUploadBtnText = document.getElementById('refUploadBtnText');
         const refImageControls = document.getElementById('refImageControls');
         const refOpacitySlider = document.getElementById('refOpacitySlider');
         const refOpacityValue = document.getElementById('refOpacityValue');
@@ -416,37 +489,58 @@ function draw() {
             state.hsv = hexToHsv(state.currentColor);
             renderColorWheel();
             renderPalette();
+            renderLayerList();
             resizeCanvas();
             updateOutputCode();
             setupEventListeners();
         }
 
-        // グリッドデータの初期化（既存データの保持オプション付き）
+        // 全レイヤーのグリッド初期化・リサイズ（既存データの保持オプション付き）
         function initGrid(newWidth, newHeight, preserve = false) {
-            const oldGrid = state.grid;
-            const oldHeight = oldGrid.length;
-            const oldWidth = oldHeight > 0 ? oldGrid[0].length : 0;
-
-            const newGrid = Array.from({ length: newHeight }, (_, y) =>
-                Array.from({ length: newWidth }, (_, x) => {
-                    if (preserve && y < oldHeight && x < oldWidth) {
-                        return oldGrid[y][x];
-                    }
-                    return 0;
-                })
-            );
+            if (!preserve || state.layers.length === 0) {
+                state.layers = [{
+                    id: Date.now(),
+                    name: 'レイヤー 1',
+                    visible: true,
+                    opacity: 1,
+                    grid: createEmptyGrid(newWidth, newHeight)
+                }];
+                state.activeLayerIndex = 0;
+                state.nextLayerNumber = 2;
+            } else {
+                state.layers.forEach(layer => {
+                    if (typeof layer.opacity !== 'number') layer.opacity = 1;
+                    const oldGrid = layer.grid;
+                    const oldHeight = oldGrid.length;
+                    const oldWidth = oldHeight > 0 ? oldGrid[0].length : 0;
+                    layer.grid = Array.from({ length: newHeight }, (_, y) =>
+                        Array.from({ length: newWidth }, (_, x) => {
+                            if (y < oldHeight && x < oldWidth) {
+                                return oldGrid[y][x];
+                            }
+                            return 0;
+                        })
+                    );
+                });
+            }
 
             state.gridWidth = newWidth;
             state.gridHeight = newHeight;
-            state.grid = newGrid;
         }
 
-        // 履歴の保存（最大20ステップ）
+        // 履歴の保存（全レイヤー構造をスナップショット保存・最大20ステップ）
         function saveHistory() {
             const snapshot = {
                 width: state.gridWidth,
                 height: state.gridHeight,
-                grid: state.grid.map(row => [...row])
+                activeLayerIndex: state.activeLayerIndex,
+                layers: state.layers.map(layer => ({
+                    id: layer.id,
+                    name: layer.name,
+                    visible: layer.visible,
+                    opacity: typeof layer.opacity === 'number' ? layer.opacity : 1,
+                    grid: layer.grid.map(row => [...row])
+                }))
             };
             state.history.push(snapshot);
             if (state.history.length > 20) state.history.shift();
@@ -461,22 +555,294 @@ function draw() {
             const prev = state.history.pop();
             state.gridWidth = prev.width;
             state.gridHeight = prev.height;
-            state.grid = prev.grid;
+            state.layers = prev.layers.map(l => ({
+                ...l,
+                opacity: typeof l.opacity === 'number' ? l.opacity : 1
+            }));
+            state.activeLayerIndex = Math.min(prev.activeLayerIndex, state.layers.length - 1);
             gridWidthInput.value = state.gridWidth;
             gridHeightInput.value = state.gridHeight;
             if (state.lockAspectRatio) {
                 state.aspectRatio = state.gridWidth / state.gridHeight;
             }
             undoBtn.disabled = state.history.length === 0;
+            renderLayerList();
             resizeCanvas();
             updateOutputCode();
             showToast('1つ前の状態に戻しました');
         }
 
-        // 選択範囲の確定（浮いているピクセルをグリッドに焼き付ける）
+        // レイヤー操作関数群
+        function addLayer() {
+            commitSelection(true);
+            saveHistory();
+            const newLayer = {
+                id: Date.now() + Math.random(),
+                name: `レイヤー ${state.nextLayerNumber++}`,
+                visible: true,
+                opacity: 1,
+                grid: createEmptyGrid(state.gridWidth, state.gridHeight)
+            };
+            state.layers.splice(state.activeLayerIndex + 1, 0, newLayer);
+            state.activeLayerIndex += 1;
+            renderLayerList();
+            render();
+            updateOutputCode();
+            showToast(`${newLayer.name} を追加しました`);
+        }
+
+        function duplicateActiveLayer() {
+            commitSelection(true);
+            saveHistory();
+            const src = state.layers[state.activeLayerIndex];
+            const copyLayer = {
+                id: Date.now() + Math.random(),
+                name: `${src.name} のコピー`,
+                visible: src.visible,
+                opacity: typeof src.opacity === 'number' ? src.opacity : 1,
+                grid: src.grid.map(row => [...row])
+            };
+            state.layers.splice(state.activeLayerIndex + 1, 0, copyLayer);
+            state.activeLayerIndex += 1;
+            renderLayerList();
+            render();
+            updateOutputCode();
+            showToast('レイヤーを複製しました');
+        }
+
+        function deleteLayer(index) {
+            if (state.layers.length <= 1) {
+                showToast('最後の1枚のレイヤーは削除できません');
+                return;
+            }
+            commitSelection(true);
+            saveHistory();
+            const removed = state.layers.splice(index, 1)[0];
+            if (state.activeLayerIndex >= state.layers.length) {
+                state.activeLayerIndex = state.layers.length - 1;
+            } else if (index < state.activeLayerIndex) {
+                state.activeLayerIndex -= 1;
+            }
+            renderLayerList();
+            render();
+            updateOutputCode();
+            showToast(`${removed.name} を削除しました`);
+        }
+
+        function moveLayer(index, direction) {
+            // direction: +1 (前面へ/リスト上へ), -1 (背面へ/リスト下へ)
+            const targetIndex = index + direction;
+            if (targetIndex < 0 || targetIndex >= state.layers.length) return;
+            commitSelection(true);
+            saveHistory();
+            const temp = state.layers[index];
+            state.layers[index] = state.layers[targetIndex];
+            state.layers[targetIndex] = temp;
+            if (state.activeLayerIndex === index) {
+                state.activeLayerIndex = targetIndex;
+            } else if (state.activeLayerIndex === targetIndex) {
+                state.activeLayerIndex = index;
+            }
+            renderLayerList();
+            render();
+            updateOutputCode();
+        }
+
+        function mergeLayerDown() {
+            if (state.activeLayerIndex <= 0) return;
+            commitSelection(true);
+            saveHistory();
+            const topLayer = state.layers[state.activeLayerIndex];
+            const bottomLayer = state.layers[state.activeLayerIndex - 1];
+            for (let y = 0; y < state.gridHeight; y++) {
+                for (let x = 0; x < state.gridWidth; x++) {
+                    if (topLayer.grid[y][x] !== 0) {
+                        bottomLayer.grid[y][x] = topLayer.grid[y][x];
+                    }
+                }
+            }
+            state.layers.splice(state.activeLayerIndex, 1);
+            state.activeLayerIndex -= 1;
+            renderLayerList();
+            render();
+            updateOutputCode();
+            showToast('下のレイヤーと結合しました');
+        }
+
+        // レイヤー一覧UIの描画（最前面のレイヤーを一番上に表示）
+        function renderLayerList() {
+            layerList.innerHTML = '';
+            layerCountBadge.textContent = state.layers.length;
+            mergeDownBtn.disabled = state.activeLayerIndex <= 0;
+
+            const activeLayer = state.layers[state.activeLayerIndex];
+            activeLayerBadge.textContent = activeLayer ? activeLayer.name : '';
+
+            for (let i = state.layers.length - 1; i >= 0; i--) {
+                const layer = state.layers[i];
+                if (typeof layer.opacity !== 'number') layer.opacity = 1;
+                const isActive = i === state.activeLayerIndex;
+
+                const row = document.createElement('div');
+                row.className = `flex flex-col gap-1.5 px-2.5 py-2 rounded-xl border transition cursor-pointer ${
+                    isActive
+                        ? 'bg-indigo-50/90 border-indigo-300 shadow-2xs'
+                        : 'bg-slate-50/70 border-slate-200/80 hover:bg-slate-100/80'
+                }`;
+
+                const topRow = document.createElement('div');
+                topRow.className = 'flex items-center justify-between gap-2 w-full';
+
+                // 左側：表示切替ボタン ＋ レイヤー名
+                const leftGroup = document.createElement('div');
+                leftGroup.className = 'flex items-center gap-2 min-w-0 flex-1';
+
+                const visBtn = document.createElement('button');
+                visBtn.type = 'button';
+                visBtn.className = `p-1 rounded-md transition cursor-pointer ${
+                    layer.visible ? 'text-indigo-600 hover:bg-indigo-100' : 'text-slate-400 hover:bg-slate-200'
+                }`;
+                visBtn.title = layer.visible ? 'レイヤーを非表示にする' : 'レイヤーを表示する';
+                visBtn.innerHTML = layer.visible
+                    ? '<i data-lucide="eye" class="w-4 h-4"></i>'
+                    : '<i data-lucide="eye-off" class="w-4 h-4"></i>';
+                visBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    if (isActive) commitSelection(true);
+                    layer.visible = !layer.visible;
+                    renderLayerList();
+                    render();
+                    updateOutputCode();
+                });
+
+                const nameSpan = document.createElement('span');
+                nameSpan.className = `text-xs truncate ${
+                    isActive ? 'font-bold text-indigo-950' : 'font-medium text-slate-700'
+                } ${!layer.visible ? 'opacity-50 line-through' : ''}`;
+                nameSpan.textContent = layer.name;
+                nameSpan.title = 'ダブルクリックでレイヤー名を変更';
+                nameSpan.addEventListener('dblclick', (e) => {
+                    e.stopPropagation();
+                    const input = document.createElement('input');
+                    input.type = 'text';
+                    input.value = layer.name;
+                    input.className = 'text-xs font-semibold bg-white border border-indigo-400 rounded px-1.5 py-0.5 w-32 focus:outline-none';
+                    const finishRename = () => {
+                        const trimmed = input.value.trim();
+                        if (trimmed) layer.name = trimmed;
+                        renderLayerList();
+                    };
+                    input.addEventListener('blur', finishRename);
+                    input.addEventListener('keydown', (ke) => {
+                        if (ke.key === 'Enter') finishRename();
+                        if (ke.key === 'Escape') renderLayerList();
+                    });
+                    nameSpan.replaceWith(input);
+                    input.focus();
+                    input.select();
+                });
+
+                leftGroup.appendChild(visBtn);
+                leftGroup.appendChild(nameSpan);
+
+                // 右側：上下移動・削除ボタン
+                const rightGroup = document.createElement('div');
+                rightGroup.className = 'flex items-center gap-1 shrink-0';
+
+                const upBtn = document.createElement('button');
+                upBtn.type = 'button';
+                upBtn.disabled = i === state.layers.length - 1;
+                upBtn.className = 'p-1 text-slate-500 hover:text-slate-800 hover:bg-white rounded disabled:opacity-30 cursor-pointer';
+                upBtn.title = '前面へ移動';
+                upBtn.innerHTML = '<i data-lucide="chevron-up" class="w-3.5 h-3.5"></i>';
+                upBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    moveLayer(i, 1);
+                });
+
+                const downBtn = document.createElement('button');
+                downBtn.type = 'button';
+                downBtn.disabled = i === 0;
+                downBtn.className = 'p-1 text-slate-500 hover:text-slate-800 hover:bg-white rounded disabled:opacity-30 cursor-pointer';
+                downBtn.title = '背面へ移動';
+                downBtn.innerHTML = '<i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>';
+                downBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    moveLayer(i, -1);
+                });
+
+                const delBtn = document.createElement('button');
+                delBtn.type = 'button';
+                delBtn.disabled = state.layers.length <= 1;
+                delBtn.className = 'p-1 text-rose-500 hover:bg-rose-50 rounded disabled:opacity-30 cursor-pointer';
+                delBtn.title = 'レイヤーを削除';
+                delBtn.innerHTML = '<i data-lucide="trash-2" class="w-3.5 h-3.5"></i>';
+                delBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    deleteLayer(i);
+                });
+
+                rightGroup.appendChild(upBtn);
+                rightGroup.appendChild(downBtn);
+                rightGroup.appendChild(delBtn);
+
+                topRow.appendChild(leftGroup);
+                topRow.appendChild(rightGroup);
+                row.appendChild(topRow);
+
+                // レイヤー透明度（不透明度）スライダー行
+                const opacityRow = document.createElement('div');
+                opacityRow.className = 'flex items-center gap-2 pl-7 pr-1';
+                opacityRow.addEventListener('click', (e) => e.stopPropagation());
+
+                const opLabel = document.createElement('span');
+                opLabel.className = 'text-[10px] text-slate-400 shrink-0';
+                opLabel.textContent = '透明度';
+
+                const opSlider = document.createElement('input');
+                opSlider.type = 'range';
+                opSlider.min = '0';
+                opSlider.max = '100';
+                opSlider.value = Math.round(layer.opacity * 100);
+                opSlider.className = 'w-full accent-indigo-600 cursor-pointer h-1';
+                opSlider.title = 'レイヤーの透明度（不透明度）を変更';
+
+                const opVal = document.createElement('span');
+                opVal.className = 'text-[10px] font-mono text-slate-500 w-7 text-right shrink-0';
+                opVal.textContent = `${Math.round(layer.opacity * 100)}%`;
+
+                opSlider.addEventListener('input', (e) => {
+                    const pct = parseInt(e.target.value, 10);
+                    layer.opacity = pct / 100;
+                    opVal.textContent = `${pct}%`;
+                    render();
+                });
+
+                opacityRow.appendChild(opLabel);
+                opacityRow.appendChild(opSlider);
+                opacityRow.appendChild(opVal);
+                row.appendChild(opacityRow);
+
+                row.addEventListener('click', () => {
+                    if (state.activeLayerIndex !== i) {
+                        commitSelection(true);
+                        state.activeLayerIndex = i;
+                        renderLayerList();
+                        render();
+                    }
+                });
+
+                layerList.appendChild(row);
+            }
+
+            lucide.createIcons();
+        }
+
+        // 選択範囲の確定（浮いているピクセルをアクティブレイヤーのグリッドに焼き付ける）
         function commitSelection(clearBox = true) {
             if (!state.selection) return;
             if (state.selection.isFloating && state.selection.pixels) {
+                const activeGrid = getActiveGrid();
                 const { x, y, w, h, pixels } = state.selection;
                 for (let dy = 0; dy < h; dy++) {
                     for (let dx = 0; dx < w; dx++) {
@@ -485,7 +851,7 @@ function draw() {
                         if (gx >= 0 && gx < state.gridWidth && gy >= 0 && gy < state.gridHeight) {
                             const val = pixels[dy][dx];
                             if (val !== 0) {
-                                state.grid[gy][gx] = val;
+                                activeGrid[gy][gx] = val;
                             }
                         }
                     }
@@ -505,13 +871,14 @@ function draw() {
         function liftSelectionToFloating() {
             if (!state.selection || state.selection.isFloating) return;
             saveHistory();
+            const activeGrid = getActiveGrid();
             const { x, y, w, h } = state.selection;
             const pixels = Array.from({ length: h }, (_, dy) =>
                 Array.from({ length: w }, (_, dx) => {
                     const gx = x + dx;
                     const gy = y + dy;
-                    const val = state.grid[gy][gx];
-                    state.grid[gy][gx] = 0;
+                    const val = activeGrid[gy][gx];
+                    activeGrid[gy][gx] = 0;
                     return val;
                 })
             );
@@ -547,12 +914,13 @@ function draw() {
             };
             updateSelectionUI();
             render();
-            showToast('キャンバス全体を選択しました');
+            showToast('アクティブレイヤー全体を選択しました');
         }
 
         // 選択範囲をコピー
         function copySelection() {
             if (!state.selection) return;
+            const activeGrid = getActiveGrid();
             const { x, y, w, h, isFloating, pixels } = state.selection;
             const copiedPixels = Array.from({ length: h }, (_, dy) =>
                 Array.from({ length: w }, (_, dx) => {
@@ -562,7 +930,7 @@ function draw() {
                     const gx = x + dx;
                     const gy = y + dy;
                     if (gx >= 0 && gx < state.gridWidth && gy >= 0 && gy < state.gridHeight) {
-                        return state.grid[gy][gx];
+                        return activeGrid[gy][gx];
                     }
                     return 0;
                 })
@@ -580,13 +948,14 @@ function draw() {
                 state.selection = null;
             } else {
                 saveHistory();
+                const activeGrid = getActiveGrid();
                 const { x, y, w, h } = state.selection;
                 for (let dy = 0; dy < h; dy++) {
                     for (let dx = 0; dx < w; dx++) {
                         const gx = x + dx;
                         const gy = y + dy;
                         if (gx >= 0 && gx < state.gridWidth && gy >= 0 && gy < state.gridHeight) {
-                            state.grid[gy][gx] = 0;
+                            activeGrid[gy][gx] = 0;
                         }
                     }
                 }
@@ -635,7 +1004,10 @@ function draw() {
                 refImageOverlay.src = state.refImageSrc;
                 refImageOverlay.style.opacity = state.refOpacity;
                 refImageOverlay.classList.remove('hidden');
-                refImageHint.classList.add('hidden');
+                refLayerLabel.textContent = fileOrBlob.name ? `下絵: ${fileOrBlob.name}` : '下絵（画像読込済）';
+                refUploadBtnText.textContent = '変更';
+                removeRefImageBtn.classList.remove('hidden');
+                removeRefImageBtn.classList.add('flex');
                 refImageControls.classList.remove('hidden');
                 refImageControls.classList.add('flex');
                 showToast('参考画像を読み込みました（スライダーで透明度を調整できます）');
@@ -649,7 +1021,10 @@ function draw() {
             refImageOverlay.classList.add('hidden');
             refImageControls.classList.add('hidden');
             refImageControls.classList.remove('flex');
-            refImageHint.classList.remove('hidden');
+            removeRefImageBtn.classList.add('hidden');
+            removeRefImageBtn.classList.remove('flex');
+            refLayerLabel.textContent = '下絵（参考画像）';
+            refUploadBtnText.textContent = '読込';
             refImageInput.value = '';
             showToast('参考画像を削除しました');
         }
@@ -836,12 +1211,12 @@ function draw() {
             const dpr = window.devicePixelRatio || 1;
             canvas.width = displayWidth * dpr;
             canvas.height = displayHeight * dpr;
-            ctx.setTransform(1, 0, 0, 1, 0, 0);
-            ctx.scale(dpr, dpr);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
             render();
         }
 
-        // キャンバスの描画処理
+        // キャンバスの描画処理（全可視レイヤーを背面から順に合成描画）
         function render() {
             const width = canvasWrapper.clientWidth;
             const height = canvasWrapper.clientHeight;
@@ -850,35 +1225,51 @@ function draw() {
 
             ctx.clearRect(0, 0, width, height);
 
-            // ピクセルの描画
-            for (let y = 0; y < state.gridHeight; y++) {
-                for (let x = 0; x < state.gridWidth; x++) {
-                    const cell = state.grid[y][x];
-                    if (cell !== 0) {
-                        ctx.fillStyle = cell;
-                        // 隙間防止のためわずかにオーバーラップさせて描画
-                        ctx.fillRect(x * cellW, y * cellH, cellW + 0.4, cellH + 0.4);
+            // 全レイヤーを背面(0)から前面(length-1)へ順に描画
+            state.layers.forEach((layer, layerIdx) => {
+                if (!layer.visible) return;
+                const layerOpacity = typeof layer.opacity === 'number' ? layer.opacity : 1;
+                if (layerOpacity <= 0) return;
+
+                ctx.save();
+                ctx.globalAlpha = layerOpacity;
+
+                const grid = layer.grid;
+                for (let y = 0; y < state.gridHeight; y++) {
+                    for (let x = 0; x < state.gridWidth; x++) {
+                        const cell = grid[y][x];
+                        if (cell !== 0) {
+                            ctx.fillStyle = cell;
+                            ctx.fillRect(x * cellW, y * cellH, cellW + 0.4, cellH + 0.4);
+                        }
                     }
                 }
-            }
 
-            // 浮動選択（移動中・貼り付け直後）のピクセル描画
-            if (state.selection && state.selection.isFloating && state.selection.pixels) {
-                const { x: sx, y: sy, w: sw, h: sh, pixels } = state.selection;
-                for (let dy = 0; dy < sh; dy++) {
-                    for (let dx = 0; dx < sw; dx++) {
-                        const val = pixels[dy][dx];
-                        if (val !== 0) {
-                            const gx = sx + dx;
-                            const gy = sy + dy;
-                            if (gx >= 0 && gx < state.gridWidth && gy >= 0 && gy < state.gridHeight) {
-                                ctx.fillStyle = val;
-                                ctx.fillRect(gx * cellW, gy * cellH, cellW + 0.4, cellH + 0.4);
+                // アクティブレイヤーの直上に浮動選択ピクセルを描画
+                if (
+                    layerIdx === state.activeLayerIndex &&
+                    state.selection &&
+                    state.selection.isFloating &&
+                    state.selection.pixels
+                ) {
+                    const { x: sx, y: sy, w: sw, h: sh, pixels } = state.selection;
+                    for (let dy = 0; dy < sh; dy++) {
+                        for (let dx = 0; dx < sw; dx++) {
+                            const val = pixels[dy][dx];
+                            if (val !== 0) {
+                                const gx = sx + dx;
+                                const gy = sy + dy;
+                                if (gx >= 0 && gx < state.gridWidth && gy >= 0 && gy < state.gridHeight) {
+                                    ctx.fillStyle = val;
+                                    ctx.fillRect(gx * cellW, gy * cellH, cellW + 0.4, cellH + 0.4);
+                                }
                             }
                         }
                     }
                 }
-            }
+
+                ctx.restore();
+            });
 
             // グリッド線の描画
             if (state.showGrid) {
@@ -910,7 +1301,6 @@ function draw() {
                 ctx.fillStyle = 'rgba(79, 70, 229, 0.08)';
                 ctx.fillRect(rx, ry, rw, rh);
 
-                // 白い下地線＋破線（マーチングアンツ風）
                 ctx.strokeStyle = '#ffffff';
                 ctx.lineWidth = 2;
                 ctx.strokeRect(rx + 1, ry + 1, rw - 2, rh - 2);
@@ -923,26 +1313,113 @@ function draw() {
             }
         }
 
-        function clearReferenceImage(silent = false) {
-            state.refImageSrc = null;
-            refImageOverlay.src = '';
-            refImageOverlay.classList.add('hidden');
-            refImageControls.classList.add('hidden');
-            refImageControls.classList.remove('flex');
-            refImageHint.classList.remove('hidden');
-            refImageInput.value = '';
-            if (!silent) {
-                showToast('参考画像を削除しました');
+        // ブレゼンハムのアルゴリズムで2点間のピクセル座標をすべて取得（高速ドラッグ時の線抜け防止）
+        function getLineCells(x0, y0, x1, y1) {
+            const cells = [];
+            const dx = Math.abs(x1 - x0);
+            const dy = Math.abs(y1 - y0);
+            const sx = x0 < x1 ? 1 : -1;
+            const sy = y0 < y1 ? 1 : -1;
+            let err = dx - dy;
+
+            let cx = x0;
+            let cy = y0;
+            while (true) {
+                cells.push({ x: cx, y: cy });
+                if (cx === x1 && cy === y1) break;
+                const e2 = 2 * err;
+                if (e2 > -dy) {
+                    err -= dy;
+                    cx += sx;
+                }
+                if (e2 < dx) {
+                    err += dx;
+                    cy += sy;
+                }
+            }
+            return cells;
+        }
+
+        // 2点間を結んで連続描画する（ペン・消しゴム用）
+        function drawStrokeLine(fromCell, toCell) {
+            const activeLayer = state.layers[state.activeLayerIndex];
+            if (!activeLayer || !activeLayer.visible) return;
+            const activeGrid = activeLayer.grid;
+            const targetValue = state.currentTool === 'pen' ? state.currentColor : 0;
+
+            const cells = fromCell ? getLineCells(fromCell.x, fromCell.y, toCell.x, toCell.y) : [toCell];
+            let changed = false;
+
+            for (const { x, y } of cells) {
+                if (x >= 0 && x < state.gridWidth && y >= 0 && y < state.gridHeight) {
+                    if (activeGrid[y][x] !== targetValue) {
+                        activeGrid[y][x] = targetValue;
+                        changed = true;
+                    }
+                }
+            }
+
+            if (changed) {
+                render();
+                updateOutputCode();
             }
         }
 
-        // 座標からグリッドのインデックスを取得（クランプオプション付き）
+        // セルへのアクション適用（アクティブレイヤーに対して描画）
+        function applyToolAt(x, y, isInitialClick = false) {
+            const activeLayer = state.layers[state.activeLayerIndex];
+            if (!activeLayer.visible && state.currentTool !== 'eyedropper') {
+                if (isInitialClick) showToast('非表示レイヤーには描画できません（目のアイコンで表示してください）');
+                return;
+            }
+            const activeGrid = activeLayer.grid;
+
+            if (state.currentTool === 'pen') {
+                if (activeGrid[y][x] !== state.currentColor) {
+                    activeGrid[y][x] = state.currentColor;
+                    render();
+                    updateOutputCode();
+                }
+            } else if (state.currentTool === 'eraser') {
+                if (activeGrid[y][x] !== 0) {
+                    activeGrid[y][x] = 0;
+                    render();
+                    updateOutputCode();
+                }
+            } else if (state.currentTool === 'bucket' && isInitialClick) {
+                const targetColor = activeGrid[y][x];
+                floodFill(x, y, targetColor, state.currentColor);
+                render();
+                updateOutputCode();
+            } else if (state.currentTool === 'eyedropper' && isInitialClick) {
+                // スポイトは表示されている最前面のレイヤーの色を優先取得
+                let picked = 0;
+                for (let i = state.layers.length - 1; i >= 0; i--) {
+                    if (state.layers[i].visible && state.layers[i].grid[y][x] !== 0) {
+                        picked = state.layers[i].grid[y][x];
+                        break;
+                    }
+                }
+                if (picked !== 0) {
+                    setColor(picked);
+                    setTool('pen');
+                    showToast(`色を取得しました: ${picked}`);
+                } else {
+                    showToast('空白セル（0）です');
+                }
+            }
+        }
+
+        // マウス/タッチ座標からグリッドのセル座標(x, y)を取得
         function getCellFromEvent(e, clamp = false) {
             const rect = canvas.getBoundingClientRect();
             const clientX = e.touches ? e.touches[0].clientX : e.clientX;
             const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-            let x = Math.floor(((clientX - rect.left) / rect.width) * state.gridWidth);
-            let y = Math.floor(((clientY - rect.top) / rect.height) * state.gridHeight);
+            const relX = clientX - rect.left;
+            const relY = clientY - rect.top;
+
+            let x = Math.floor((relX / rect.width) * state.gridWidth);
+            let y = Math.floor((relY / rect.height) * state.gridHeight);
 
             if (clamp) {
                 x = Math.min(state.gridWidth - 1, Math.max(0, x));
@@ -956,80 +1433,61 @@ function draw() {
             return null;
         }
 
-        // 塗りつぶしアルゴリズム（フラッドフィル）
+        // 塗りつぶし処理（フラッドフィル・BFS）
         function floodFill(startX, startY, targetColor, replacementColor) {
             if (targetColor === replacementColor) return;
+            const activeGrid = getActiveGrid();
             const queue = [[startX, startY]];
-            const visited = new Set();
+            const visited = Array.from({ length: state.gridHeight }, () => Array(state.gridWidth).fill(false));
 
             while (queue.length > 0) {
-                const [cx, cy] = queue.shift();
-                const key = `${cx},${cy}`;
-                if (visited.has(key)) continue;
-                visited.add(key);
+                const [x, y] = queue.shift();
+                if (x < 0 || x >= state.gridWidth || y < 0 || y >= state.gridHeight) continue;
+                if (visited[y][x] || activeGrid[y][x] !== targetColor) continue;
 
-                if (
-                    cx < 0 || cx >= state.gridWidth ||
-                    cy < 0 || cy >= state.gridHeight ||
-                    state.grid[cy][cx] !== targetColor
-                ) {
-                    continue;
-                }
+                visited[y][x] = true;
+                activeGrid[y][x] = replacementColor;
 
-                state.grid[cy][cx] = replacementColor;
-                queue.push([cx + 1, cy], [cx - 1, cy], [cx, cy + 1], [cx, cy - 1]);
+                queue.push([x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]);
             }
         }
 
-        // セルへのアクション適用
-        function applyToolAt(x, y, isInitialClick = false) {
-            if (state.currentTool === 'pen') {
-                if (state.grid[y][x] !== state.currentColor) {
-                    state.grid[y][x] = state.currentColor;
-                    render();
-                    updateOutputCode();
-                }
-            } else if (state.currentTool === 'eraser') {
-                if (state.grid[y][x] !== 0) {
-                    state.grid[y][x] = 0;
-                    render();
-                    updateOutputCode();
-                }
-            } else if (state.currentTool === 'bucket' && isInitialClick) {
-                const targetColor = state.grid[y][x];
-                floodFill(x, y, targetColor, state.currentColor);
-                render();
-                updateOutputCode();
-            } else if (state.currentTool === 'eyedropper' && isInitialClick) {
-                const picked = state.grid[y][x];
-                if (picked !== 0) {
-                    setColor(picked);
-                    setTool('pen');
-                    showToast(`色を取得しました: ${picked}`);
-                } else {
-                    showToast('空白セル（0）です');
-                }
-            }
-        }
-
-        // p5.js用2次元配列文字列の生成（浮動選択中の内容もプレビュー反映）
+        // p5.js用2次元配列文字列の生成（全可視レイヤーを合成して出力）
         function updateOutputCode() {
-            const previewGrid = state.grid.map(row => [...row]);
-            if (state.selection && state.selection.isFloating && state.selection.pixels) {
-                const { x, y, w, h, pixels } = state.selection;
-                for (let dy = 0; dy < h; dy++) {
-                    for (let dx = 0; dx < w; dx++) {
-                        const gx = x + dx;
-                        const gy = y + dy;
-                        if (gx >= 0 && gx < state.gridWidth && gy >= 0 && gy < state.gridHeight) {
-                            const val = pixels[dy][dx];
-                            if (val !== 0) {
-                                previewGrid[gy][gx] = val;
+            const previewGrid = createEmptyGrid(state.gridWidth, state.gridHeight);
+
+            state.layers.forEach((layer, layerIdx) => {
+                if (!layer.visible) return;
+                for (let y = 0; y < state.gridHeight; y++) {
+                    for (let x = 0; x < state.gridWidth; x++) {
+                        if (layer.grid[y][x] !== 0) {
+                            previewGrid[y][x] = layer.grid[y][x];
+                        }
+                    }
+                }
+
+                // 浮動選択中の内容も反映
+                if (
+                    layerIdx === state.activeLayerIndex &&
+                    state.selection &&
+                    state.selection.isFloating &&
+                    state.selection.pixels
+                ) {
+                    const { x, y, w, h, pixels } = state.selection;
+                    for (let dy = 0; dy < h; dy++) {
+                        for (let dx = 0; dx < w; dx++) {
+                            const gx = x + dx;
+                            const gy = y + dy;
+                            if (gx >= 0 && gx < state.gridWidth && gy >= 0 && gy < state.gridHeight) {
+                                const val = pixels[dy][dx];
+                                if (val !== 0) {
+                                    previewGrid[gy][gx] = val;
+                                }
                             }
                         }
                     }
                 }
-            }
+            });
 
             const rows = previewGrid.map(row => {
                 const formattedCells = row.map(cell => {
@@ -1121,6 +1579,7 @@ function draw() {
 
                 if (state.currentTool !== 'eyedropper') saveHistory();
                 state.isDrawing = true;
+                state.lastDrawCell = { x: cell.x, y: cell.y };
                 applyToolAt(cell.x, cell.y, true);
             }
 
@@ -1167,15 +1626,25 @@ function draw() {
                 if (cell) {
                     coordDisplay.textContent = `X: ${cell.x}, Y: ${cell.y}`;
                     if (state.isDrawing && (state.currentTool === 'pen' || state.currentTool === 'eraser')) {
-                        applyToolAt(cell.x, cell.y, false);
+                        drawStrokeLine(state.lastDrawCell, cell);
+                        state.lastDrawCell = { x: cell.x, y: cell.y };
                     }
                 } else {
                     coordDisplay.textContent = 'X: -, Y: -';
+                    if (state.isDrawing && (state.currentTool === 'pen' || state.currentTool === 'eraser')) {
+                        // キャンバスの外へ素早くはみ出した場合も端まで線を補間する
+                        const clampedCell = getCellFromEvent(e, true);
+                        if (state.lastDrawCell) {
+                            drawStrokeLine(state.lastDrawCell, clampedCell);
+                        }
+                        state.lastDrawCell = null;
+                    }
                 }
             }
 
             function handleCanvasPointerUp() {
                 state.isDrawing = false;
+                state.lastDrawCell = null;
                 if (state.selectDragMode) {
                     state.selectDragMode = null;
                     updateSelectionUI();
@@ -1225,7 +1694,26 @@ function draw() {
                 btn.addEventListener('click', () => setTool(btn.dataset.tool));
             });
 
-            // 色相環（カラーホイール）のドラッグ操作
+            // レイヤー操作ボタン
+            addLayerBtn.addEventListener('click', addLayer);
+            duplicateLayerBtn.addEventListener('click', duplicateActiveLayer);
+            mergeDownBtn.addEventListener('click', mergeLayerDown);
+
+            // グリッド線表示切替トグル関数＆ボタン
+            function toggleGridLines() {
+                state.showGrid = !state.showGrid;
+                if (state.showGrid) {
+                    gridToggleBtn.classList.add('bg-white', 'text-indigo-600', 'border-indigo-200', 'shadow-2xs');
+                    gridToggleBtn.classList.remove('text-slate-500', 'border-transparent');
+                } else {
+                    gridToggleBtn.classList.remove('bg-white', 'text-indigo-600', 'border-indigo-200', 'shadow-2xs');
+                    gridToggleBtn.classList.add('text-slate-500', 'border-transparent');
+                }
+                render();
+            }
+            gridToggleBtn.addEventListener('click', toggleGridLines);
+
+            // カラーホイール操作（外周リングで色相H、中央ボックスで彩度S・明度V）
             let wheelDragMode = null; // 'hue' | 'sv'
 
             function updateColorFromWheelEvent(e, isStart = false) {
@@ -1241,7 +1729,7 @@ function draw() {
                 const dist = Math.hypot(dx, dy);
 
                 if (isStart) {
-                    if (dist >= innerR - 4 && dist <= outerR + 6) {
+                    if (dist >= innerR - 4 && dist <= outerR + 4) {
                         wheelDragMode = 'hue';
                     } else if (Math.abs(dx) <= boxHalf + 4 && Math.abs(dy) <= boxHalf + 4) {
                         wheelDragMode = 'sv';
@@ -1402,12 +1890,6 @@ function draw() {
                 if (e.key === 'Enter') handleSizeApply();
             });
 
-            // グリッド線表示切替
-            gridToggle.addEventListener('change', (e) => {
-                state.showGrid = e.target.checked;
-                render();
-            });
-
             // 参考画像のアップロード・透明度・削除・ドラッグ＆ドロップ・ペースト
             refImageInput.addEventListener('change', (e) => {
                 if (e.target.files && e.target.files[0]) {
@@ -1427,35 +1909,38 @@ function draw() {
             // キャンバスへの画像ドラッグ＆ドロップ対応
             canvasWrapper.addEventListener('dragover', (e) => {
                 e.preventDefault();
-                canvasWrapper.classList.add('ring-2', 'ring-indigo-500');
+                canvasWrapper.classList.add('ring-4', 'ring-indigo-400/50');
             });
+
             canvasWrapper.addEventListener('dragleave', () => {
-                canvasWrapper.classList.remove('ring-2', 'ring-indigo-500');
+                canvasWrapper.classList.remove('ring-4', 'ring-indigo-400/50');
             });
+
             canvasWrapper.addEventListener('drop', (e) => {
                 e.preventDefault();
-                canvasWrapper.classList.remove('ring-2', 'ring-indigo-500');
+                canvasWrapper.classList.remove('ring-4', 'ring-indigo-400/50');
                 if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
                     setReferenceImage(e.dataTransfer.files[0]);
                 }
             });
 
-            // クリップボードからの画像貼り付け（Ctrl+V / Cmd+V）対応
+            // クリップボードからの画像貼り付け (Ctrl+V) 対応
             window.addEventListener('paste', (e) => {
-                if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
-                const items = e.clipboardData && e.clipboardData.items;
-                if (!items) return;
-                for (let i = 0; i < items.length; i++) {
-                    if (items[i].type.startsWith('image/')) {
-                        e.preventDefault();
-                        const blob = items[i].getAsFile();
-                        setReferenceImage(blob);
-                        return;
+                if (!e.clipboardData || !e.clipboardData.items) return;
+                for (let i = 0; i < e.clipboardData.items.length; i++) {
+                    const item = e.clipboardData.items[i];
+                    if (item.type.startsWith('image/')) {
+                        const file = item.getAsFile();
+                        if (file) {
+                            e.preventDefault();
+                            setReferenceImage(file);
+                            return;
+                        }
                     }
                 }
             });
 
-            // 出力フォーマット切り替え
+            // 出力フォーマット設定変更
             document.querySelectorAll('input[name="formatMode"]').forEach(radio => {
                 radio.addEventListener('change', (e) => {
                     state.formatMode = e.target.value;
@@ -1468,25 +1953,63 @@ function draw() {
                 updateOutputCode();
             });
 
-            // Undoボタン & キーボードショートカット (Ctrl+Z / Ctrl+A / Ctrl+C / Ctrl+X / Ctrl+V / 矢印移動)
+            // Undoボタン & キーボードショートカット (ツール切替 / Ctrl+Z / Ctrl+A / Ctrl+C / Ctrl+X / Ctrl+V / 矢印移動)
             undoBtn.addEventListener('click', undo);
             window.addEventListener('keydown', (e) => {
                 // テキスト入力欄にフォーカスがある場合はブラウザ標準操作を優先
                 if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
 
-                if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
+                const keyLower = e.key.toLowerCase();
+                const hasModifier = e.ctrlKey || e.metaKey || e.altKey;
+
+                // 単キーによるツール切り替えショートカット
+                if (!hasModifier) {
+                    if (keyLower === 'p') {
+                        e.preventDefault();
+                        setTool('pen');
+                        showToast('ツール: ペン (P)');
+                        return;
+                    } else if (keyLower === 'b') {
+                        e.preventDefault();
+                        setTool('bucket');
+                        showToast('ツール: 塗りつぶし (B)');
+                        return;
+                    } else if (keyLower === 'i') {
+                        e.preventDefault();
+                        setTool('eyedropper');
+                        showToast('ツール: スポイト (I)');
+                        return;
+                    } else if (keyLower === 'e') {
+                        e.preventDefault();
+                        setTool('eraser');
+                        showToast('ツール: 消しゴム (E)');
+                        return;
+                    } else if (keyLower === 's' || keyLower === 'm') {
+                        e.preventDefault();
+                        setTool('select');
+                        showToast('ツール: 選択 (S)');
+                        return;
+                    } else if (keyLower === 'g') {
+                        e.preventDefault();
+                        toggleGridLines();
+                        showToast(state.showGrid ? 'グリッド線: ON (G)' : 'グリッド線: OFF (G)');
+                        return;
+                    }
+                }
+
+                if ((e.ctrlKey || e.metaKey) && keyLower === 'z') {
                     e.preventDefault();
                     undo();
-                } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'a') {
+                } else if ((e.ctrlKey || e.metaKey) && keyLower === 'a') {
                     e.preventDefault();
                     selectAll();
-                } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'c' && state.selection) {
+                } else if ((e.ctrlKey || e.metaKey) && keyLower === 'c' && state.selection) {
                     e.preventDefault();
                     copySelection();
-                } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'x' && state.selection) {
+                } else if ((e.ctrlKey || e.metaKey) && keyLower === 'x' && state.selection) {
                     e.preventDefault();
                     cutSelection();
-                } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'v' && state.clipboard) {
+                } else if ((e.ctrlKey || e.metaKey) && keyLower === 'v' && state.clipboard) {
                     e.preventDefault();
                     pasteSelection();
                 } else if (state.selection && ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key)) {
@@ -1511,13 +2034,14 @@ function draw() {
                         state.selection = null;
                     } else {
                         saveHistory();
+                        const activeGrid = getActiveGrid();
                         const { x, y, w, h } = state.selection;
                         for (let dy = 0; dy < h; dy++) {
                             for (let dx = 0; dx < w; dx++) {
                                 const gx = x + dx;
                                 const gy = y + dy;
                                 if (gx >= 0 && gx < state.gridWidth && gy >= 0 && gy < state.gridHeight) {
-                                    state.grid[gy][gx] = 0;
+                                    activeGrid[gy][gx] = 0;
                                 }
                             }
                         }
@@ -1530,7 +2054,7 @@ function draw() {
                 }
             });
 
-            // 全消去モーダル制御
+            // 全消去モーダル制御（全レイヤーをリセット）
             const confirmModal = document.getElementById('confirmModal');
             clearBtn.addEventListener('click', () => {
                 confirmModal.classList.remove('hidden');
@@ -1544,7 +2068,9 @@ function draw() {
                 state.selection = null;
                 updateSelectionUI();
                 saveHistory();
-                state.grid = Array.from({ length: state.gridHeight }, () => Array(state.gridWidth).fill(0));
+                state.layers.forEach(layer => {
+                    layer.grid = createEmptyGrid(state.gridWidth, state.gridHeight);
+                });
                 render();
                 updateOutputCode();
                 confirmModal.classList.add('hidden');
