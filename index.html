@@ -156,7 +156,7 @@
                         
                         <!-- アスペクト比可変のレスポンシブキャンバス枠 -->
                         <div id="canvasOuter" class="w-full flex items-center justify-center">
-                            <div id="canvasWrapper" class="checkerboard rounded-xl overflow-hidden border-2 border-slate-300 shadow-inner touch-none relative" style="width: 420px; height: 420px;">
+                            <div id="canvasWrapper" class="checkerboard rounded-xl overflow-hidden border-2 border-slate-300 shadow-inner touch-none relative" style="width: 525px; height: 525px;">
                                 <img id="refImageOverlay" src="" alt="" class="hidden absolute inset-0 w-full h-full object-contain pointer-events-none select-none" style="opacity: 0.35; image-rendering: pixelated;">
                                 <canvas id="pixelCanvas" class="w-full h-full block cursor-crosshair relative z-10"></canvas>
                             </div>
@@ -1193,7 +1193,7 @@ function draw() {
 
         // キャンバスのリサイズ処理（縦横比を保ちつつ枠内にフィット）
         function resizeCanvas() {
-            const maxDim = Math.min(canvasOuter.clientWidth || 440, 440);
+            const maxDim = Math.min(canvasOuter.clientWidth || 550, 550);
             const ratio = state.gridWidth / state.gridHeight;
 
             let displayWidth, displayHeight;
